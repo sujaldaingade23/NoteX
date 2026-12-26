@@ -8,9 +8,12 @@ const Navbar = () => {
       <div className="mx-auto max-w-6xl px-4 py-3.5">
         <div className="mx-auto max-w-6xl p-4">
             <div className="flex items-center justify-between">
-                <h1 className="text-4xl  font-extrabold tracking-wide bg-gradient-to-r from-emerald-700 via-green-700 to-teal-900 bg-clip-text text-transparent inline-block">
-                    NoteX
+              <div className="flex flex-row gap-2 items-center">
+              <img src="/logo.svg" alt="Notes app logo" className="w-8 h-8 rounded-lg" />
+              <h1 className="text-4xl flex flex-col font-extrabold tracking-wide bg-gradient-to-r from-emerald-700 via-green-700 to-teal-900 bg-clip-text text-transparent inline-block">
+                  NoteX
                 </h1>
+                </div>
                 <div className="flex items-center gap-4">
                 <Link to={"/create"} className="btn btn-success">
                 <PlusIcon className="size-5"/>
