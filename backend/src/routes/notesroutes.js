@@ -1,12 +1,21 @@
-import express from "express"
-import { createnotes, deletnotes, getallnote, updatenotes,getnotebyid } from "../controllers/notecontrollers.js"
+import express from "express";
+import { requireAuth } from "../middleware/auth.js";
+import {
+  createnotes,
+  deletnotes,
+  getallnote,
+  updatenotes,
+  getnotebyid,
+} from "../controllers/notecontrollers.js";
 
-const route=express.Router()
+const route = express.Router();
 
-route.get("/",getallnote)
-route.get("/:id",getnotebyid)
-route.post("/",createnotes)
-route.put("/:id",updatenotes)
-route.delete("/:id",deletnotes)
+route.use(requireAuth);
 
-export default route
+route.get("/", getallnote);
+route.get("/:id", getnotebyid);
+route.post("/", createnotes);
+route.put("/:id", updatenotes);
+route.delete("/:id", deletnotes);
+
+export default route;

@@ -1,32 +1,31 @@
-import express from "express"
-import route from "./routes/notesroutes.js";
+import "dotenv/config";
+import express from "express";
+import cors from "cors";
+import path from "path";
 import { connectdb } from "./config/db.js";
-import dotenv from "dotenv"
 import ratelimiter from "./middleware/ratelimiter.js";
-import cors from "cors"
-import path from "path"
+import authRoutes from "./routes/authRoutes.js";
+import route from "./routes/notesroutes.js";
+import aiRoutes from "./routes/aiRoutes.js";
 
+const app = express();
+const PORT = process.env.PORT || 5001;
+const __dirname = path.resolve();
 
+app.use(express.json());
+app.use(ratelimiter);
 
-
-dotenv.config()
-
-const app=express();
-const PORT=process.env.PORT || 5001
-const __dirname=path.resolve()
-
-app.use(express.json())
-app.use(ratelimiter)
-
-if(process.env.NODE_ENV !=="production"){
-
-    app.use(cors({
-        origin:"http://localhost:5173"
-    }))
+if (process.env.NODE_ENV !== "production") {
+  app.use(
+    cors({
+      origin: ["http://localhost:5173", "http://127.0.0.1:5173"],
+    })
+  );
 }
 
-
-app.use("/api/notes",route)
+app.use("/api/auth", authRoutes);
+app.use("/api/notes", route);
+app.use("/api/ai", aiRoutes);
 
 if (process.env.NODE_ENV === "production") {
   app.use(express.static(path.join(__dirname, "../frontend/notedm/dist")));
@@ -36,9 +35,8 @@ if (process.env.NODE_ENV === "production") {
   });
 }
 
-
-connectdb().then(()=>{
-app.listen(PORT,()=>{
-    console.log("server stated",PORT)
-})
-})
+connectdb().then(() => {
+  app.listen(PORT, () => {
+    console.log(`server stated ${PORT}`);
+  });
+});
